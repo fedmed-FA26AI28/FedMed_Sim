@@ -19,7 +19,7 @@ datasets:
   - pathmnist
 
 # MedMNIST image resolution (28, 64, 128, or 224)
-img_size: 28
+img_size: 128
 
 # Non-IID data partition modes to benchmark:
 # Available options:
@@ -45,7 +45,7 @@ strategies:
 # --- Training Hyperparameters ---
 rounds: 80                        # Total federated communication rounds
 local_epochs: 5                   # Local training epochs on each client per round
-batch_size: 256                   # Client training mini-batch size
+batch_size: 64                   # Client training mini-batch size
 learning_rate: 0.01               # Base initial learning rate
 model: baseline_bn                # Architecture: 'baseline_bn', 'baseline', or 'mobilenet_v3_small'
 optimizer: sgd                   # Optimizer: 'adam', 'sgd', or 'adamw'
