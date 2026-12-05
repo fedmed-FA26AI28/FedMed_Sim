@@ -116,41 +116,87 @@ def ensure_medmnist_mmap_cache(
     cache_dir.mkdir(parents=True, exist_ok=True)
     lock_ctx = FileLock(str(cache_dir / ".extract.lock")) if FileLock is not None else contextlib.nullcontext()
     with lock_ctx:
-        if not npz_path.exists():
+        missing = _missing_targets()
+        if not missing:
+            return cache_dir
+
+        expected_md5 = info.get(f"MD5{size_flag}")
+
+        def _npz_is_valid() -> bool:
+            if not npz_path.is_file() or npz_path.stat().st_size <= 0:
+                return False
+            if not zipfile.is_zipfile(npz_path):
+                return False
+            if download and expected_md5:
+                from torchvision.datasets.utils import check_integrity
+
+                return check_integrity(str(npz_path), expected_md5)
+            return True
+
+        if not _npz_is_valid():
             if not download:
+                if npz_path.exists():
+                    raise RuntimeError(
+                        f"Corrupted or incomplete MedMNIST archive: {npz_path}. Delete it and rerun with download=True."
+                    )
                 raise RuntimeError(f"Dataset not found: {npz_path}. Set download=True to download it.")
+
+            if npz_path.exists():
+                print(
+                    f"[MedMNIST] Existing archive {npz_path} is incomplete or corrupted; "
+                    "removing and re-downloading..."
+                )
+                with contextlib.suppress(OSError):
+                    npz_path.unlink()
+
             from torchvision.datasets.utils import download_url
 
-            download_url(
-                url=info[f"url{size_flag}"],
-                root=str(root_dir),
-                filename=npz_path.name,
-                md5=info[f"MD5{size_flag}"],
-            )
+            tmp_npz_path = root_dir / f"{npz_path.name}.{os.getpid()}.tmp"
+            with contextlib.suppress(OSError):
+                if tmp_npz_path.exists():
+                    tmp_npz_path.unlink()
+            try:
+                download_url(
+                    url=info[f"url{size_flag}"],
+                    root=str(root_dir),
+                    filename=tmp_npz_path.name,
+                    md5=expected_md5,
+                )
+                os.replace(tmp_npz_path, npz_path)
+            except BaseException:
+                with contextlib.suppress(OSError):
+                    if tmp_npz_path.exists():
+                        tmp_npz_path.unlink()
+                raise
 
         missing = _missing_targets()
         if missing:
-            with zipfile.ZipFile(npz_path, "r") as zf:
-                archive_names = set(zf.namelist())
-                for sp, kind, target_path in missing:
-                    member_name = f"{sp}_{kind}.npy"
-                    if member_name not in archive_names:
-                        alt_name = f"{sp}_{kind}"
-                        if alt_name in archive_names:
-                            member_name = alt_name
-                        else:
-                            raise KeyError(f"'{member_name}' not found inside {npz_path}")
-                    tmp_path = cache_dir / f"{sp}_{kind}.npy.{os.getpid()}.tmp"
-                    try:
-                        with zf.open(member_name, "r") as src, open(tmp_path, "wb") as dst:
-                            shutil.copyfileobj(src, dst, length=8 * 1024 * 1024)
-                            dst.flush()
-                        os.replace(tmp_path, target_path)
-                    except Exception:
-                        if tmp_path.exists():
-                            with contextlib.suppress(OSError):
-                                tmp_path.unlink()
-                        raise
+            try:
+                with zipfile.ZipFile(npz_path, "r") as zf:
+                    archive_names = set(zf.namelist())
+                    for sp, kind, target_path in missing:
+                        member_name = f"{sp}_{kind}.npy"
+                        if member_name not in archive_names:
+                            alt_name = f"{sp}_{kind}"
+                            if alt_name in archive_names:
+                                member_name = alt_name
+                            else:
+                                raise KeyError(f"'{member_name}' not found inside {npz_path}")
+                        tmp_path = cache_dir / f"{sp}_{kind}.npy.{os.getpid()}.tmp"
+                        try:
+                            with zf.open(member_name, "r") as src, open(tmp_path, "wb") as dst:
+                                shutil.copyfileobj(src, dst, length=8 * 1024 * 1024)
+                                dst.flush()
+                            os.replace(tmp_path, target_path)
+                        except BaseException:
+                            if tmp_path.exists():
+                                with contextlib.suppress(OSError):
+                                    tmp_path.unlink()
+                            raise
+            except zipfile.BadZipFile as exc:
+                raise RuntimeError(
+                    f"Corrupted MedMNIST archive: {npz_path}. Delete it and rerun with download=True."
+                ) from exc
 
     return cache_dir
 
