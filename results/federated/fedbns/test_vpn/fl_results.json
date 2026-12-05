@@ -1,0 +1,714 @@
+{
+    "metadata": {
+        "strategy": "fedbns",
+        "timestamp": "20261203_091731",
+        "status": "completed",
+        "num_rounds_completed": 5,
+        "run_name": "test_vpn",
+        "dataset": "bloodmnist",
+        "img_size": 28,
+        "model": "baseline_bn",
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "seed": 42,
+        "num_rounds_requested": 5,
+        "min_clients": 1,
+        "local_epochs": 5,
+        "initial_learning_rate": 0.01,
+        "lr_decay_steps": 10,
+        "lr_decay_gamma": 0.5,
+        "server_lr_min": 1e-05,
+        "server_eval_enabled": false,
+        "server_address": "0.0.0.0:8080",
+        "early_stop_patience": 0,
+        "early_stop_metric": "accuracy",
+        "early_stopped": false,
+        "best_metric": 0.9196141479099679,
+        "best_round": 5,
+        "num_bn_layers_local": 10,
+        "num_non_bn_layers_aggregated": 8,
+        "server_c_norm": 0.029324978642995356
+    },
+    "summary": {
+        "total_wall_clock_time_seconds": 475.25,
+        "total_client_compute_time_seconds": 468.69,
+        "avg_round_time_seconds": 93.96,
+        "min_round_time_seconds": 15.03,
+        "max_round_time_seconds": 407.68,
+        "total_straggler_overhead_seconds": 0.0,
+        "straggler_overhead_percent": 0.0,
+        "final_global_accuracy": 0.919614,
+        "best_global_accuracy": 0.9196,
+        "best_global_accuracy_round": 5,
+        "final_global_loss": 0.275321,
+        "best_global_loss": 0.2753,
+        "final_eval_accuracy": 0.9196,
+        "best_eval_accuracy": 0.9196,
+        "final_eval_loss": 0.2753,
+        "best_eval_loss": 0.2753,
+        "final_client_test_accuracy": 0.9196,
+        "final_client_test_loss": 0.2753,
+        "final_train_loss_avg": 0.0183,
+        "final_train_accuracy_avg": 0.997324,
+        "total_communication_kb": 33433.05,
+        "total_communication_mb": 32.65,
+        "model_name": "baseline_bn",
+        "total_parameters": 570396,
+        "trainable_parameters": 570396,
+        "weight_payload_size_kb": 2228.11,
+        "checkpoint_file_size_kb": 2235.05,
+        "bmcta": 0.9196,
+        "bmcta_round": 5,
+        "bmcta_loss": 0.2753,
+        "bta": 0.9196,
+        "bta_round": 5,
+        "local_test_enabled": true
+    },
+    "model_info": {
+        "model_name": "baseline_bn",
+        "total_parameters": 570396,
+        "trainable_parameters": 570396,
+        "weight_payload_size_kb": 2228.11,
+        "weight_payload_size_mb": 2.176,
+        "checkpoint_file_size_kb": 2235.05,
+        "checkpoint_file_size_mb": 2.183
+    },
+    "paper_benchmark_metrics": {
+        "local_test_enabled": true,
+        "bmcta": 0.9196,
+        "bmcta_round": 5,
+        "bmcta_loss": 0.2753,
+        "bta": 0.9196,
+        "bta_round": 5,
+        "mcta_trajectory": [
+            {
+                "round": 1,
+                "mcta": 0.8728,
+                "mctl": 0.3531,
+                "wcta": 0.8728
+            },
+            {
+                "round": 2,
+                "mcta": 0.8158,
+                "mctl": 0.5329,
+                "wcta": 0.8158
+            },
+            {
+                "round": 3,
+                "mcta": 0.9135,
+                "mctl": 0.2528,
+                "wcta": 0.9135
+            },
+            {
+                "round": 4,
+                "mcta": 0.9024,
+                "mctl": 0.3347,
+                "wcta": 0.9024
+            },
+            {
+                "round": 5,
+                "mcta": 0.9196,
+                "mctl": 0.2753,
+                "wcta": 0.9196
+            }
+        ]
+    },
+    "client_summaries": {
+        "0": {
+            "client_id": 0,
+            "device_type": "jetson_orin",
+            "num_samples": 11959,
+            "total_rounds_participated": 5,
+            "total_training_time_seconds": 468.6887,
+            "avg_time_per_round_seconds": 93.7377,
+            "min_time_per_round_seconds": 15.032,
+            "max_time_per_round_seconds": 407.6808,
+            "avg_time_per_epoch_seconds": 2.9546,
+            "min_time_per_epoch_seconds": 2.7704,
+            "max_time_per_epoch_seconds": 3.1609,
+            "total_epochs_trained": 9,
+            "final_train_loss": 0.0183,
+            "final_train_accuracy": 0.997324,
+            "total_data_uploaded_kb": 33433.05,
+            "avg_cpu_percent": 57.6,
+            "avg_ram_percent": 90.5,
+            "avg_gpu_memory_mb": 25.29,
+            "avg_ping_ms": 8.0,
+            "min_ping_ms": 6.0,
+            "max_ping_ms": 12.0
+        }
+    },
+    "hardware_heterogeneity": {
+        "device_types_present": [
+            "jetson_orin"
+        ],
+        "by_device_type": {
+            "jetson_orin": {
+                "client_count": 1,
+                "avg_round_training_time_seconds": 93.7377,
+                "avg_epoch_time_seconds": 2.9546,
+                "avg_ping_ms": 8.0,
+                "total_device_compute_time_seconds": 468.6887
+            }
+        }
+    },
+    "rounds_history": [
+        {
+            "round": 1,
+            "round_time_seconds": 407.6808,
+            "total_elapsed_seconds": 407.7298,
+            "num_clients_reporting": 1,
+            "train_loss_avg": 0.260056,
+            "train_accuracy_avg": 0.907935,
+            "eval_loss": 0.353126,
+            "eval_accuracy": 0.872844,
+            "mcta": 0.872844,
+            "mctl": 0.353126,
+            "bmcta": 0.872844,
+            "bmcta_round": null,
+            "bmcta_loss": 0.353126,
+            "wcta": 0.872844,
+            "bta": 0.872844,
+            "client_train_time_avg": 407.6808,
+            "client_train_time_min": 407.6808,
+            "client_train_time_max": 407.6808,
+            "straggler_time_seconds": 0.0,
+            "epoch_time_avg": 3.0912,
+            "total_weight_size_kb": 6686.61,
+            "server_overhead_seconds": 0.0,
+            "ping_ms_avg": 12.0,
+            "ping_ms_min": 12.0,
+            "ping_ms_max": 12.0,
+            "clients": [
+                {
+                    "client_id": 0,
+                    "device_type": "jetson_orin",
+                    "num_samples": 11959,
+                    "training_time_seconds": 407.6808,
+                    "epoch_time_avg": 3.0912,
+                    "epoch_times": [
+                        3.0912
+                    ],
+                    "train_loss": 0.260056,
+                    "train_accuracy": 0.907935,
+                    "ping_ms": 12.0,
+                    "epoch_losses": [
+                        0.2601
+                    ],
+                    "epoch_accuracies": [
+                        0.9079
+                    ],
+                    "weight_size_kb": 6686.61,
+                    "cpu_percent": 0.0,
+                    "ram_percent": 0.0,
+                    "gpu_memory_mb": 0.0
+                }
+            ]
+        },
+        {
+            "round": 2,
+            "round_time_seconds": 15.7679,
+            "total_elapsed_seconds": 424.9281,
+            "num_clients_reporting": 1,
+            "train_loss_avg": 0.153437,
+            "train_accuracy_avg": 0.945062,
+            "eval_loss": 0.532888,
+            "eval_accuracy": 0.815843,
+            "mcta": 0.815843,
+            "mctl": 0.532888,
+            "bmcta": 0.872844,
+            "bmcta_round": 1,
+            "bmcta_loss": 0.353126,
+            "wcta": 0.815843,
+            "bta": 0.872844,
+            "client_train_time_avg": 15.7679,
+            "client_train_time_min": 15.7679,
+            "client_train_time_max": 15.7679,
+            "straggler_time_seconds": 0.0,
+            "epoch_time_avg": 2.8828,
+            "total_weight_size_kb": 6686.61,
+            "server_overhead_seconds": 0.0,
+            "ping_ms_avg": 9.0,
+            "ping_ms_min": 9.0,
+            "ping_ms_max": 9.0,
+            "clients": [
+                {
+                    "client_id": 0,
+                    "device_type": "jetson_orin",
+                    "num_samples": 11959,
+                    "training_time_seconds": 15.7679,
+                    "epoch_time_avg": 2.8828,
+                    "epoch_times": [
+                        2.8828
+                    ],
+                    "train_loss": 0.153437,
+                    "train_accuracy": 0.945062,
+                    "ping_ms": 9.0,
+                    "epoch_losses": [
+                        0.1534
+                    ],
+                    "epoch_accuracies": [
+                        0.9451
+                    ],
+                    "weight_size_kb": 6686.61,
+                    "cpu_percent": 0.0,
+                    "ram_percent": 0.0,
+                    "gpu_memory_mb": 0.0
+                }
+            ]
+        },
+        {
+            "round": 3,
+            "round_time_seconds": 15.1323,
+            "total_elapsed_seconds": 441.4823,
+            "num_clients_reporting": 1,
+            "train_loss_avg": 0.082324,
+            "train_accuracy_avg": 0.97575,
+            "eval_loss": 0.252809,
+            "eval_accuracy": 0.913476,
+            "mcta": 0.913476,
+            "mctl": 0.252809,
+            "bmcta": 0.913476,
+            "bmcta_round": 1,
+            "bmcta_loss": 0.252809,
+            "wcta": 0.913476,
+            "bta": 0.913476,
+            "client_train_time_avg": 15.1323,
+            "client_train_time_min": 15.1323,
+            "client_train_time_max": 15.1323,
+            "straggler_time_seconds": 0.0,
+            "epoch_time_avg": 2.7762,
+            "total_weight_size_kb": 6686.61,
+            "server_overhead_seconds": 0.0,
+            "ping_ms_avg": 6.0,
+            "ping_ms_min": 6.0,
+            "ping_ms_max": 6.0,
+            "clients": [
+                {
+                    "client_id": 0,
+                    "device_type": "jetson_orin",
+                    "num_samples": 11959,
+                    "training_time_seconds": 15.1323,
+                    "epoch_time_avg": 2.7762,
+                    "epoch_times": [
+                        2.7762
+                    ],
+                    "train_loss": 0.082324,
+                    "train_accuracy": 0.97575,
+                    "ping_ms": 6.0,
+                    "epoch_losses": [
+                        0.0823
+                    ],
+                    "epoch_accuracies": [
+                        0.9758
+                    ],
+                    "weight_size_kb": 6686.61,
+                    "cpu_percent": 0.0,
+                    "ram_percent": 0.0,
+                    "gpu_memory_mb": 0.0
+                }
+            ]
+        },
+        {
+            "round": 4,
+            "round_time_seconds": 15.032,
+            "total_elapsed_seconds": 457.8366,
+            "num_clients_reporting": 1,
+            "train_loss_avg": 0.03651,
+            "train_accuracy_avg": 0.991471,
+            "eval_loss": 0.334657,
+            "eval_accuracy": 0.902368,
+            "mcta": 0.902368,
+            "mctl": 0.334657,
+            "bmcta": 0.913476,
+            "bmcta_round": 3,
+            "bmcta_loss": 0.252809,
+            "wcta": 0.902368,
+            "bta": 0.913476,
+            "client_train_time_avg": 15.032,
+            "client_train_time_min": 15.032,
+            "client_train_time_max": 15.032,
+            "straggler_time_seconds": 0.0,
+            "epoch_time_avg": 2.7704,
+            "total_weight_size_kb": 6686.61,
+            "server_overhead_seconds": 0.0,
+            "ping_ms_avg": 6.0,
+            "ping_ms_min": 6.0,
+            "ping_ms_max": 6.0,
+            "clients": [
+                {
+                    "client_id": 0,
+                    "device_type": "jetson_orin",
+                    "num_samples": 11959,
+                    "training_time_seconds": 15.032,
+                    "epoch_time_avg": 2.7704,
+                    "epoch_times": [
+                        2.7704
+                    ],
+                    "train_loss": 0.03651,
+                    "train_accuracy": 0.991471,
+                    "ping_ms": 6.0,
+                    "epoch_losses": [
+                        0.0365
+                    ],
+                    "epoch_accuracies": [
+                        0.9915
+                    ],
+                    "weight_size_kb": 6686.61,
+                    "cpu_percent": 0.0,
+                    "ram_percent": 0.0,
+                    "gpu_memory_mb": 0.0
+                }
+            ]
+        },
+        {
+            "round": 5,
+            "round_time_seconds": 16.1815,
+            "total_elapsed_seconds": 475.2528,
+            "num_clients_reporting": 1,
+            "train_loss_avg": 0.0183,
+            "train_accuracy_avg": 0.997324,
+            "eval_loss": 0.275321,
+            "eval_accuracy": 0.919614,
+            "mcta": 0.919614,
+            "mctl": 0.275321,
+            "bmcta": 0.919614,
+            "bmcta_round": 3,
+            "bmcta_loss": 0.275321,
+            "wcta": 0.919614,
+            "bta": 0.919614,
+            "client_train_time_avg": 15.0757,
+            "client_train_time_min": 15.0757,
+            "client_train_time_max": 15.0757,
+            "straggler_time_seconds": 0.0,
+            "epoch_time_avg": 3.0142,
+            "total_weight_size_kb": 6686.61,
+            "server_overhead_seconds": 1.1058,
+            "ping_ms_avg": 7.0,
+            "ping_ms_min": 7.0,
+            "ping_ms_max": 7.0,
+            "clients": [
+                {
+                    "client_id": 0,
+                    "device_type": "jetson_orin",
+                    "num_samples": 11959,
+                    "training_time_seconds": 15.0757,
+                    "epoch_time_avg": 3.0142,
+                    "epoch_times": [
+                        3.1609,
+                        2.9536,
+                        3.001,
+                        2.9435,
+                        3.0122
+                    ],
+                    "train_loss": 0.0183,
+                    "train_accuracy": 0.997324,
+                    "ping_ms": 7.0,
+                    "epoch_losses": [
+                        0.0345,
+                        0.0278,
+                        0.0253,
+                        0.0184,
+                        0.0183
+                    ],
+                    "epoch_accuracies": [
+                        0.9917,
+                        0.9946,
+                        0.9949,
+                        0.9977,
+                        0.9973
+                    ],
+                    "weight_size_kb": 6686.61,
+                    "cpu_percent": 57.6,
+                    "ram_percent": 90.5,
+                    "gpu_memory_mb": 25.29
+                }
+            ]
+        }
+    ],
+    "artifacts": {
+        "client_round_metrics_csv": "client_round_metrics.csv",
+        "client_epoch_metrics_csv": "client_epoch_metrics.csv",
+        "round_metrics_csv": "round_metrics.csv",
+        "client_eval_metrics_csv": "client_eval_metrics.csv",
+        "plots": [
+            "client_training_time_comparison.png",
+            "client_epoch_time_comparison.png",
+            "fl_training_curves.png",
+            "round_time_breakdown.png",
+            "fl_summary_card.png",
+            "parameter_changes_plot.png"
+        ],
+        "parameters_records_json": "parameters_records.json",
+        "parameters_changes_csv": "parameters_changes.csv",
+        "client_parameters_drift_csv": "client_parameters_drift.csv",
+        "client_full_histories_json": "client_full_histories.json"
+    },
+    "parameter_dynamics": {
+        "summary": {
+            "initial_global_l2_norm": 19.800597,
+            "final_global_l2_norm": 20.467576,
+            "total_parameter_update_distance": 7.758948,
+            "avg_client_drift_l2": 0.0,
+            "max_client_drift_l2": 0.0,
+            "avg_client_divergence_l2": 0.0
+        },
+        "rounds": [
+            {
+                "round": 1,
+                "global_l2_norm": 19.800597,
+                "global_delta_l2": 3.42385,
+                "global_delta_relative": 0.176298,
+                "avg_client_drift_l2": 0.0,
+                "max_client_drift_l2": 0.0,
+                "min_client_drift_l2": 0.0,
+                "avg_client_divergence_l2": 0.0,
+                "max_client_divergence_l2": 0.0,
+                "num_clients": 1
+            },
+            {
+                "round": 2,
+                "global_l2_norm": 20.021204,
+                "global_delta_l2": 1.569768,
+                "global_delta_relative": 0.079279,
+                "avg_client_drift_l2": 0.0,
+                "max_client_drift_l2": 0.0,
+                "min_client_drift_l2": 0.0,
+                "avg_client_divergence_l2": 0.0,
+                "max_client_divergence_l2": 0.0,
+                "num_clients": 1
+            },
+            {
+                "round": 3,
+                "global_l2_norm": 20.212585,
+                "global_delta_l2": 1.193024,
+                "global_delta_relative": 0.059588,
+                "avg_client_drift_l2": 0.0,
+                "max_client_drift_l2": 0.0,
+                "min_client_drift_l2": 0.0,
+                "avg_client_divergence_l2": 0.0,
+                "max_client_divergence_l2": 0.0,
+                "num_clients": 1
+            },
+            {
+                "round": 4,
+                "global_l2_norm": 20.369713,
+                "global_delta_l2": 0.934787,
+                "global_delta_relative": 0.046248,
+                "avg_client_drift_l2": 0.0,
+                "max_client_drift_l2": 0.0,
+                "min_client_drift_l2": 0.0,
+                "avg_client_divergence_l2": 0.0,
+                "max_client_divergence_l2": 0.0,
+                "num_clients": 1
+            },
+            {
+                "round": 5,
+                "global_l2_norm": 20.467576,
+                "global_delta_l2": 0.637519,
+                "global_delta_relative": 0.031297,
+                "avg_client_drift_l2": 0.0,
+                "max_client_drift_l2": 0.0,
+                "min_client_drift_l2": 0.0,
+                "avg_client_divergence_l2": 0.0,
+                "max_client_divergence_l2": 0.0,
+                "num_clients": 1
+            }
+        ]
+    },
+    "client_full_histories": {
+        "0": [
+            {
+                "round": 1,
+                "server_round": 1,
+                "train_loss": 0.2600557251970987,
+                "train_accuracy": 0.9079354461075341,
+                "round_time": 15.47405743598938,
+                "epoch_time_avg": 3.0912033557891845,
+                "ping_ms": 12.0,
+                "weight_size_kb": 6686.609375,
+                "num_samples": 11959,
+                "client_id": 0,
+                "device_type": "jetson_orin",
+                "device_ipv4": "192.168.1.37",
+                "local_epochs": 5,
+                "learning_rate": 0.01,
+                "training_time": 15.47405743598938,
+                "epoch_time_min": 2.8587429523468018,
+                "epoch_time_max": 3.3459432125091553,
+                "epoch_times": "[3.3459, 2.9392, 2.8587, 3.067, 3.2452]",
+                "epoch_losses": "[0.9417, 0.441, 0.338, 0.2916, 0.2601]",
+                "epoch_accuracies": "[0.686, 0.8383, 0.8807, 0.8989, 0.9079]",
+                "epoch_lrs": "[0.01, 0.01, 0.01, 0.01, 0.01]",
+                "epochs_run": 5,
+                "local_steps": 235,
+                "cpu_percent": 67.8,
+                "ram_percent": 90.4,
+                "ram_used_mb": 14731.39453125,
+                "gpu_memory_mb": 24.97,
+                "class_counts_json": "{\"0\": 852, \"1\": 2181, \"2\": 1085, \"3\": 2026, \"4\": 849, \"5\": 993, \"6\": 2330, \"7\": 1643}"
+            },
+            {
+                "round": 2,
+                "server_round": 2,
+                "train_loss": 0.1534374166488428,
+                "train_accuracy": 0.9450622961786103,
+                "round_time": 14.418103456497192,
+                "epoch_time_avg": 2.8828152656555175,
+                "ping_ms": 9.0,
+                "weight_size_kb": 6686.609375,
+                "num_samples": 11959,
+                "client_id": 0,
+                "device_type": "jetson_orin",
+                "device_ipv4": "192.168.1.37",
+                "local_epochs": 5,
+                "learning_rate": 0.01,
+                "training_time": 14.418103456497192,
+                "epoch_time_min": 2.7800216674804688,
+                "epoch_time_max": 2.971191644668579,
+                "epoch_times": "[2.78, 2.8317, 2.9712, 2.8809, 2.9503]",
+                "epoch_losses": "[0.2287, 0.2124, 0.1751, 0.1615, 0.1534]",
+                "epoch_accuracies": "[0.9192, 0.9266, 0.9395, 0.9426, 0.9451]",
+                "epoch_lrs": "[0.01, 0.01, 0.01, 0.01, 0.01]",
+                "epochs_run": 5,
+                "local_steps": 235,
+                "cpu_percent": 61.5,
+                "ram_percent": 90.8,
+                "ram_used_mb": 14802.98046875,
+                "gpu_memory_mb": 25.29,
+                "class_counts_json": "{\"0\": 852, \"1\": 2181, \"2\": 1085, \"3\": 2026, \"4\": 849, \"5\": 993, \"6\": 2330, \"7\": 1643}"
+            },
+            {
+                "round": 3,
+                "server_round": 3,
+                "train_loss": 0.08232441447903872,
+                "train_accuracy": 0.9757504808094323,
+                "round_time": 13.884955167770386,
+                "epoch_time_avg": 2.7761793613433836,
+                "ping_ms": 6.0,
+                "weight_size_kb": 6686.609375,
+                "num_samples": 11959,
+                "client_id": 0,
+                "device_type": "jetson_orin",
+                "device_ipv4": "192.168.1.37",
+                "local_epochs": 5,
+                "learning_rate": 0.01,
+                "training_time": 13.884955167770386,
+                "epoch_time_min": 2.6371495723724365,
+                "epoch_time_max": 2.9083571434020996,
+                "epoch_times": "[2.6563, 2.6371, 2.8071, 2.872, 2.9084]",
+                "epoch_losses": "[0.1504, 0.1114, 0.1033, 0.0925, 0.0823]",
+                "epoch_accuracies": "[0.9472, 0.963, 0.964, 0.9709, 0.9758]",
+                "epoch_lrs": "[0.01, 0.01, 0.01, 0.01, 0.01]",
+                "epochs_run": 5,
+                "local_steps": 235,
+                "cpu_percent": 55.4,
+                "ram_percent": 90.6,
+                "ram_used_mb": 14770.78515625,
+                "gpu_memory_mb": 25.29,
+                "class_counts_json": "{\"0\": 852, \"1\": 2181, \"2\": 1085, \"3\": 2026, \"4\": 849, \"5\": 993, \"6\": 2330, \"7\": 1643}"
+            },
+            {
+                "round": 4,
+                "server_round": 4,
+                "train_loss": 0.03651034371346891,
+                "train_accuracy": 0.9914708587674554,
+                "round_time": 13.857787370681763,
+                "epoch_time_avg": 2.7704482078552246,
+                "ping_ms": 6.0,
+                "weight_size_kb": 6686.609375,
+                "num_samples": 11959,
+                "client_id": 0,
+                "device_type": "jetson_orin",
+                "device_ipv4": "192.168.1.37",
+                "local_epochs": 5,
+                "learning_rate": 0.01,
+                "training_time": 13.857787370681763,
+                "epoch_time_min": 2.566394090652466,
+                "epoch_time_max": 2.9155495166778564,
+                "epoch_times": "[2.5664, 2.6836, 2.7789, 2.9078, 2.9155]",
+                "epoch_losses": "[0.0624, 0.0847, 0.0629, 0.0446, 0.0365]",
+                "epoch_accuracies": "[0.9827, 0.9722, 0.9815, 0.9896, 0.9915]",
+                "epoch_lrs": "[0.01, 0.01, 0.01, 0.01, 0.01]",
+                "epochs_run": 5,
+                "local_steps": 235,
+                "cpu_percent": 58.1,
+                "ram_percent": 90.4,
+                "ram_used_mb": 14739.53125,
+                "gpu_memory_mb": 25.29,
+                "class_counts_json": "{\"0\": 852, \"1\": 2181, \"2\": 1085, \"3\": 2026, \"4\": 849, \"5\": 993, \"6\": 2330, \"7\": 1643}"
+            },
+            {
+                "round": 5,
+                "server_round": 5,
+                "train_loss": 0.018299525938286428,
+                "train_accuracy": 0.9973241909858683,
+                "round_time": 15.075722455978394,
+                "epoch_time_avg": 3.014233636856079,
+                "ping_ms": 7.0,
+                "weight_size_kb": 6686.609375,
+                "num_samples": 11959,
+                "client_id": 0,
+                "device_type": "jetson_orin",
+                "device_ipv4": "192.168.1.37",
+                "local_epochs": 5,
+                "learning_rate": 0.01,
+                "training_time": 15.075722455978394,
+                "epoch_time_min": 2.9434616565704346,
+                "epoch_time_max": 3.1608877182006836,
+                "epoch_times": "[3.1609, 2.9536, 3.001, 2.9435, 3.0122]",
+                "epoch_losses": "[0.0345, 0.0278, 0.0253, 0.0184, 0.0183]",
+                "epoch_accuracies": "[0.9917, 0.9946, 0.9949, 0.9977, 0.9973]",
+                "epoch_lrs": "[0.01, 0.01, 0.01, 0.01, 0.01]",
+                "epochs_run": 5,
+                "local_steps": 235,
+                "cpu_percent": 57.6,
+                "ram_percent": 90.5,
+                "ram_used_mb": 14748.10546875,
+                "gpu_memory_mb": 25.29,
+                "class_counts_json": "{\"0\": 852, \"1\": 2181, \"2\": 1085, \"3\": 2026, \"4\": 849, \"5\": 993, \"6\": 2330, \"7\": 1643}"
+            }
+        ]
+    },
+    "client_class_distributions": {
+        "0": {
+            "0": 852,
+            "1": 2181,
+            "2": 1085,
+            "3": 2026,
+            "4": 849,
+            "5": 993,
+            "6": 2330,
+            "7": 1643
+        }
+    },
+    "client_eval_histories": {
+        "0": [
+            {
+                "server_round": 1,
+                "eval_loss": 0.35312583996704433,
+                "eval_accuracy": 0.87284419760304
+            },
+            {
+                "server_round": 2,
+                "eval_loss": 0.5328876995908963,
+                "eval_accuracy": 0.8158433206664718
+            },
+            {
+                "server_round": 3,
+                "eval_loss": 0.2528091530531734,
+                "eval_accuracy": 0.9134755919321835
+            },
+            {
+                "server_round": 4,
+                "eval_loss": 0.3346567091321612,
+                "eval_accuracy": 0.9023677287342882
+            },
+            {
+                "server_round": 5,
+                "eval_loss": 0.27532114176576733,
+                "eval_accuracy": 0.9196141479099679
+            }
+        ]
+    }
+}
