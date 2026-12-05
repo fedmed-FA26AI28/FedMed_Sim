@@ -69,7 +69,27 @@ node_modules/
 /.portal/
 /.portal-institution/
 
-# Track everything in results/ (models, checkpoints, CSVs, JSONs, plots, logs, reports, etc.)
+# Model weights & checkpoints (ignored by default outside results/)
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.safetensors
+checkpoints/
+**/checkpoints/
+
+# Track results/ (CSVs, JSONs, plots, logs, reports, and global server weights)
 !results/
 !results/**/
 !results/**
+
+# Ignore all client weights & intermediate resume states inside results/ (keep only global server weights)
+results/**/clients/**/*.pt
+results/**/clients/**/*.pth
+results/**/clients/**/*.ckpt
+results/**/clients/**/*.bin
+results/**/clients/**/*.onnx
+results/**/clients/**/*.safetensors
+results/**/latest_state.pt
+results/**/latest_model.pth

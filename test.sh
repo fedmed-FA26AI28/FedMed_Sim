@@ -292,6 +292,47 @@ cleanup_between_runs() {
     sleep 5
 }
 
+# 3b. Incremental Git push after all seeds of a strategy complete (non-fatal so suite continues)
+push_strategy_results() {
+    local dataset="$1"
+    local partition="$2"
+    local strategy="$3"
+    local runs_count="$4"
+    local current_branch
+
+    echo ""
+    echo "=================================================================="
+    echo "  Pushing results: ${dataset} (${IMG_SIZE_TAG}) | ${partition} | ${strategy} (${runs_count} runs)..."
+    echo "=================================================================="
+
+    if ! git add results/; then
+        echo "[Warning] git add results/ failed (check .gitignore). Continuing..."
+        return 0
+    fi
+
+    if git diff --cached --quiet; then
+        echo "No new changes to commit for ${dataset} | ${partition} | ${strategy}."
+        return 0
+    fi
+
+    if ! git commit -m "feat(benchmarks): results for ${dataset} (${IMG_SIZE_TAG}) x ${partition} x ${strategy} (${MODEL}, ${runs_count} runs)"; then
+        echo "[Warning] git commit failed for ${strategy}. Continuing..."
+        return 0
+    fi
+
+    current_branch=$(git branch --show-current 2>/dev/null || git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "main")
+    if ! git pull --rebase origin "$current_branch"; then
+        echo "[Warning] git pull --rebase failed for ${strategy}; aborting rebase to keep working tree clean. Continuing..."
+        git rebase --abort 2>/dev/null || true
+        return 0
+    fi
+
+    if ! git push origin "$current_branch"; then
+        echo "[Warning] git push failed for ${strategy}. Commit is saved locally and will retry after the next strategy."
+        return 0
+    fi
+}
+
 # 4. Clean exit trap on interrupt, termination, or SSH SIGHUP disconnect
 trap 'echo -e "\n[Interrupted] Killing background workers..."; cleanup_between_runs; exit 1' INT TERM HUP
 
@@ -402,6 +443,9 @@ for d_idx in "${!DATASETS[@]}"; do
 
                 cleanup_between_runs
             done
+
+            # Push completed strategy results before moving to the next strategy
+            push_strategy_results "$CURRENT_DATASET" "$CURRENT_PARTITION" "$CURRENT_STRATEGY" "$RUNS_PER_CONFIG"
         done
     done
 done
@@ -416,13 +460,4 @@ echo "  Model     : $MODEL"
 echo "  Runs Each : $RUNS_PER_CONFIG"
 echo "=================================================================="
 
-echo ""
-echo "=================================================================="
-echo "  Pushing experiment results to GitHub..."
-echo "=================================================================="
-git add results/
-git commit -m "feat(benchmarks): results for ${DATASETS[*]} (${IMG_SIZE}x${IMG_SIZE}) x ${PARTITIONS[*]} x ${STRATEGIES[*]} (${MODEL}, ${TOTAL_ALL_RUNS} runs)" || echo "No new changes to commit."
-CURRENT_BRANCH=$(git branch --show-current 2>/dev/null || git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "main")
-git pull --rebase origin "$CURRENT_BRANCH" || echo "[Warning] Git pull --rebase failed. Please check for conflicts."
-git push origin "$CURRENT_BRANCH" || echo "[Warning] Git push failed. Please push manually from the VM."
 
