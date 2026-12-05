@@ -1,0 +1,44 @@
+[Client 7] Loading partition from data/partitions/partition_organamnist_dirichlet_0.3_localtest_seed42_clients12.json
+[Client 7] Augmentation: augment=False, crop=False, flip=False
+[Client 7] Assigned 1865 training samples
+[Client 7] Using local test partition: 972 samples
+[Client 7] [Ping] Init (init) -> 127.0.0.1:36591 | Latency: 0.03 ms | Status: SUCCESS
+[Client 7] Initialized on cuda (pc) | IPv4: 10.20.101.159 | train_samples=1865 | img_size=128x128 | Optimizer: SGD | LR Mode: fixed (Initial LR: 0.01)
+[Client 7] Connecting to 127.0.0.1:36591...
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
+	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
+	flwr.client.start_client(
+		server_address='<IP>:<PORT>',
+		client=FlowerClient().to_client(), # <-- where FlowerClient is of type flwr.client.NumPyClient object
+	)
+	Using `start_numpy_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 789e7176-bb00-44e8-b4fe-0f84c4054313
+[CLIENT_SESSION_START] {"client_id": 7, "server_round": 1, "resumed": false}
+[Client 7] Round 1: Fixed LR = 0.010000
+[Client 7] [Ping] Round 1 (fit) -> 127.0.0.1:36591 | Latency: 0.02 ms | Status: SUCCESS
+  [Client] Epoch [1/5] LR=0.010000 | Loss=2.3223 Acc=0.4080 | 3.45s
+  [Client] Epoch [2/5] LR=0.010000 | Loss=1.9913 Acc=0.6113 | 1.79s
+  [Client] Epoch [3/5] LR=0.010000 | Loss=1.6733 Acc=0.6172 | 1.71s
+  [Client] Epoch [4/5] LR=0.010000 | Loss=1.3313 Acc=0.6220 | 1.60s
+  [Client] Epoch [5/5] LR=0.010000 | Loss=0.9630 Acc=0.7046 | 1.25s
+[Client 7] fit done | Round 1 | IPv4: 10.20.101.159 | loss=0.9630 acc=0.7046 | round_time=9.82s | avg_epoch=1.96s | weights=12041.4KB | ping=0.02ms
+[92mINFO [0m:      Sent reply

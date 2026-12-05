@@ -1,0 +1,59 @@
+
+======================================================================
+  FedMedAI Automated Simulation Benchmark
+======================================================================
+  Run Name         : organamnist_128x128_dirichlet_0.3_scaffold_mobilenet_v3_small_1
+  Output Directory : results/simulation/organamnist_128x128_dirichlet_0.3_scaffold_mobilenet_v3_small_1
+  Terminal Log     : results/simulation/organamnist_128x128_dirichlet_0.3_scaffold_mobilenet_v3_small_1/terminal.log
+  Model            : MOBILENET_V3_SMALL
+  Optimizer        : SGD (momentum=0.9)
+  Augmentation     : Disabled (crop=False, flip=False)
+  Seed             : 42
+  Clients          : 12
+  Rounds per Run   : 80
+  Local Epochs     : 5
+  Local Test Eval  : Enabled (BMCTA/BTA tracking)
+  Server Eval      : Enabled (batch_size=256)
+  Client Module    : client.client (Parallel Execution)
+  Timeout per Run  : Disabled (Infinite)
+  Datasets         : ['organamnist']
+  Image Size       : 128x128
+  Partitions       : ['dirichlet_0.3']
+  Strategies       : ['scaffold']
+  Total Runs Grid  : 1 combinations
+======================================================================
+
+Verifying data partition files for all dataset and partition combinations...
+
+>>> [Simulation Matrix 1/1] Starting: Dataset=organamnist | Partition=dirichlet_0.3 | Strategy=SCAFFOLD
+
+-----------------------------------------------------------------
+  Launching FL Server: SCAFFOLD | Model: MOBILENET_V3_SMALL | Optimizer: SGD | Dataset: organamnist (128x128) | Partition: dirichlet_0.3 | Port: 36591 | LocalTest: True | Seed: 42
+  Artifact Directory : results/simulation/organamnist_128x128_dirichlet_0.3_scaffold_mobilenet_v3_small_1/organamnist/dirichlet_0.3/scaffold
+-----------------------------------------------------------------
+  [Server] Listening. Launching 12 client workers (Module: client.client)...
+  [Progress] [Server] Round 0 Global Evaluation
+  [Progress] Global Loss: 2.3980 | Global Accuracy: 0.1161 (11.61%)
+  [Progress] Global Macro Precision: 0.0106 | Recall: 0.0909 | F1: 0.0189
+  [ROUND 1]
+[CLIENT_ROUND_METRICS] {"client_id": 1, "server_round": 1, "train_loss": 1.6049632806658245, "train_accuracy": 0.5760111576011158, "round_time": 8.61364197731018, "epoch_time_avg": 1.653852891921997, "ping_ms": 0.03, "weight_size_kb": 12041.359375, "num_samples": 1434, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 8.61364197731018, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 155, "1": 138, "2": 9, "3": 101, "4": 332, "5": 3, "6": 10, "7": 43, "8": 3, "9": 640, "10": 0}}
+[CLIENT_ROUND_METRICS] {"client_id": 2, "server_round": 1, "train_loss": 0.8505059527352724, "train_accuracy": 0.7562457798784605, "round_time": 9.592774391174316, "epoch_time_avg": 1.9015091419219972, "ping_ms": 0.03, "weight_size_kb": 12041.359375, "num_samples": 1481, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 9.592774391174316, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 0, "1": 186, "2": 48, "3": 0, "4": 0, "5": 454, "6": 98, "7": 7, "8": 672, "9": 0, "10": 16}}
+[CLIENT_ROUND_METRICS] {"client_id": 0, "server_round": 1, "train_loss": 1.10904325353001, "train_accuracy": 0.6717510677242221, "round_time": 9.240959405899048, "epoch_time_avg": 1.7692005634307861, "ping_ms": 0.01, "weight_size_kb": 12041.359375, "num_samples": 1639, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 9.240959405899048, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 3, "1": 0, "2": 11, "3": 11, "4": 1, "5": 330, "6": 417, "7": 1, "8": 0, "9": 702, "10": 163}}
+[CLIENT_ROUND_METRICS] {"client_id": 7, "server_round": 1, "train_loss": 0.9629701746373011, "train_accuracy": 0.7045576407506703, "round_time": 9.824320077896118, "epoch_time_avg": 1.9608637809753418, "ping_ms": 0.02, "weight_size_kb": 12041.359375, "num_samples": 1865, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 9.824320077896118, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 610, "1": 23, "2": 14, "3": 0, "4": 4, "5": 0, "6": 3, "7": 6, "8": 211, "9": 41, "10": 953}}
+[CLIENT_ROUND_METRICS] {"client_id": 3, "server_round": 1, "train_loss": 0.2742957865475585, "train_accuracy": 0.9200643776824035, "round_time": 13.0212562084198, "epoch_time_avg": 2.5933833599090574, "ping_ms": 0.04, "weight_size_kb": 12041.359375, "num_samples": 3728, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 13.0212562084198, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 866, "1": 0, "2": 35, "3": 66, "4": 2433, "5": 25, "6": 80, "7": 218, "8": 5, "9": 0, "10": 0}}
+[CLIENT_ROUND_METRICS] {"client_id": 6, "server_round": 1, "train_loss": 0.5881251432890489, "train_accuracy": 0.7868763557483731, "round_time": 16.077768564224243, "epoch_time_avg": 3.198030138015747, "ping_ms": 0.04, "weight_size_kb": 12041.359375, "num_samples": 5532, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 16.077768564224243, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 67, "1": 60, "2": 47, "3": 306, "4": 144, "5": 207, "6": 441, "7": 2710, "8": 23, "9": 214, "10": 1313}}
+  [Progress] [Server] Round 1 Global Evaluation
+  [Progress] Global Loss: 2.3909 | Global Accuracy: 0.1161 (11.61%) | Best Global: 11.61% @ R1
+  [Progress] Global Macro Precision: 0.0106 | Recall: 0.0909 | F1: 0.0189 [NEW BEST GLOBAL]
+  [BestModel] Round 1: new best accuracy = 0.1161
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 1.0m
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 1.4m
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 1.8m
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 2.2m
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 2.6m
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 3.0m
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 3.5m
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 3.9m
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 4.3m
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 4.7m
+  [Active] Round 1/80 | Running on GPU (12 clients active) | Elapsed: 5.1m

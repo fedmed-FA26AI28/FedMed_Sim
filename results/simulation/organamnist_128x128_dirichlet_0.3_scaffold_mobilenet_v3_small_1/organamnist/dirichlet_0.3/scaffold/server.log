@@ -1,0 +1,76 @@
+
+============================================================
+  FedMedAI FL Server
+  Config Source: configs/simulation.yaml
+  Dataset      : organamnist (Classes: 11)
+  Image Size   : 128x128
+  Model        : MOBILENET_V3_SMALL
+  Optimizer    : SGD (momentum=0.9) | weight_decay=0.0
+  Seed         : 42
+  Strategy     : SCAFFOLD
+  Server IPv4  : 10.20.101.159
+  Client Target: 10.20.101.159:36591
+  Rounds       : 80
+  Min Clients  : 12
+  Local Epochs : 5
+  LR Mode      : FIXED
+  Base LR      : 0.01
+  LR Policy    : Fixed constant learning rate across all rounds
+  Early Stop   : Patience=0 (metric: accuracy)
+  Server Eval  : True (batch_size=256)
+  Local Test   : True
+  Listen       : 127.0.0.1:36591
+============================================================
+
+[Server] Strategy created: SCAFFOLDStrategy
+[Server] Waiting for 12 clients on 127.0.0.1:36591 (Connect target: 10.20.101.159:36591)...
+
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.server.start_server() is deprecated.
+	Instead, use the `flower-superlink` CLI command to start a SuperLink as shown below:
+
+		$ flower-superlink --insecure
+
+	To view usage and all available options, run:
+
+		$ flower-superlink --help
+
+	Using `start_server()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      Starting Flower server, config: num_rounds=80, no round_timeout
+[92mINFO [0m:      Flower ECE: gRPC server running (80 rounds), SSL is disabled
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+
+============================================================
+  [Server] Round 0 Global Evaluation
+  Global Loss: 2.3980 | Global Accuracy: 0.1161 (11.61%)
+  Global Macro Precision: 0.0106 | Recall: 0.0909 | F1: 0.0189
+============================================================
+
+[92mINFO [0m:      initial parameters (loss, other metrics): 2.397981675487359, {'accuracy': 0.1160985487681404, 'precision': 0.0105544135243764, 'recall': 0.09090909090909091, 'f1_score': 0.018913049454325537}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      [Server] Config for Round 1: strategy=SCAFFOLD, local_epochs=5, LR=0.010000 (fixed)
+[92mINFO [0m:      configure_fit: strategy sampled 12 clients (out of 12)
+[92mINFO [0m:      aggregate_fit: received 6 results and 6 failures
+[CLIENT_ROUND_METRICS] {"client_id": 1, "server_round": 1, "train_loss": 1.6049632806658245, "train_accuracy": 0.5760111576011158, "round_time": 8.61364197731018, "epoch_time_avg": 1.653852891921997, "ping_ms": 0.03, "weight_size_kb": 12041.359375, "num_samples": 1434, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 8.61364197731018, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 155, "1": 138, "2": 9, "3": 101, "4": 332, "5": 3, "6": 10, "7": 43, "8": 3, "9": 640, "10": 0}}
+[CLIENT_ROUND_METRICS] {"client_id": 2, "server_round": 1, "train_loss": 0.8505059527352724, "train_accuracy": 0.7562457798784605, "round_time": 9.592774391174316, "epoch_time_avg": 1.9015091419219972, "ping_ms": 0.03, "weight_size_kb": 12041.359375, "num_samples": 1481, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 9.592774391174316, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 0, "1": 186, "2": 48, "3": 0, "4": 0, "5": 454, "6": 98, "7": 7, "8": 672, "9": 0, "10": 16}}
+[CLIENT_ROUND_METRICS] {"client_id": 0, "server_round": 1, "train_loss": 1.10904325353001, "train_accuracy": 0.6717510677242221, "round_time": 9.240959405899048, "epoch_time_avg": 1.7692005634307861, "ping_ms": 0.01, "weight_size_kb": 12041.359375, "num_samples": 1639, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 9.240959405899048, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 3, "1": 0, "2": 11, "3": 11, "4": 1, "5": 330, "6": 417, "7": 1, "8": 0, "9": 702, "10": 163}}
+[CLIENT_ROUND_METRICS] {"client_id": 7, "server_round": 1, "train_loss": 0.9629701746373011, "train_accuracy": 0.7045576407506703, "round_time": 9.824320077896118, "epoch_time_avg": 1.9608637809753418, "ping_ms": 0.02, "weight_size_kb": 12041.359375, "num_samples": 1865, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 9.824320077896118, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 610, "1": 23, "2": 14, "3": 0, "4": 4, "5": 0, "6": 3, "7": 6, "8": 211, "9": 41, "10": 953}}
+[CLIENT_ROUND_METRICS] {"client_id": 3, "server_round": 1, "train_loss": 0.2742957865475585, "train_accuracy": 0.9200643776824035, "round_time": 13.0212562084198, "epoch_time_avg": 2.5933833599090574, "ping_ms": 0.04, "weight_size_kb": 12041.359375, "num_samples": 3728, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 13.0212562084198, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 866, "1": 0, "2": 35, "3": 66, "4": 2433, "5": 25, "6": 80, "7": 218, "8": 5, "9": 0, "10": 0}}
+[CLIENT_ROUND_METRICS] {"client_id": 6, "server_round": 1, "train_loss": 0.5881251432890489, "train_accuracy": 0.7868763557483731, "round_time": 16.077768564224243, "epoch_time_avg": 3.198030138015747, "ping_ms": 0.04, "weight_size_kb": 12041.359375, "num_samples": 5532, "device_ipv4": "10.20.101.159", "device_type": "pc", "training_time": 16.077768564224243, "local_epochs": 5, "epochs_run": 5, "distribution": {"0": 67, "1": 60, "2": 47, "3": 306, "4": 144, "5": 207, "6": 441, "7": 2710, "8": 23, "9": 214, "10": 1313}}
+[92mINFO [0m:      [Reporting Devices] Client 1 (IPv4: 10.20.101.159, pc) | Client 2 (IPv4: 10.20.101.159, pc) | Client 0 (IPv4: 10.20.101.159, pc) | Client 7 (IPv4: 10.20.101.159, pc) | Client 3 (IPv4: 10.20.101.159, pc) | Client 6 (IPv4: 10.20.101.159, pc)
+[92mINFO [0m:      [SCAFFOLD] Round 1 | 19.1s | clients=6 | server_c_norm=0.1481
+
+============================================================
+  [Server] Round 1 Global Evaluation
+  Global Loss: 2.3909 | Global Accuracy: 0.1161 (11.61%) | Best Global: 11.61% @ R1
+  Global Macro Precision: 0.0106 | Recall: 0.0909 | F1: 0.0189 [NEW BEST GLOBAL]
+============================================================
+
+[92mINFO [0m:      [BestModel] Round 1: new best accuracy = 0.1161
+[92mINFO [0m:      fit progress: (1, 2.3909464503638134, {'accuracy': 0.1160985487681404, 'precision': 0.0105544135243764, 'recall': 0.09090909090909091, 'f1_score': 0.018913049454325537}, 22.639272669999627)
