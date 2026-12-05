@@ -2,9 +2,9 @@
 [Client 11] Augmentation: augment=False, crop=False, flip=False
 [Client 11] Assigned 2245 training samples
 [Client 11] Using local test partition: 1180 samples
-[Client 11] [Ping] Init (init) -> 127.0.0.1:36591 | Latency: 0.03 ms | Status: SUCCESS
+[Client 11] [Ping] Init (init) -> 127.0.0.1:33569 | Latency: 0.06 ms | Status: SUCCESS
 [Client 11] Initialized on cuda (pc) | IPv4: 10.20.101.159 | train_samples=2245 | img_size=128x128 | Optimizer: SGD | LR Mode: fixed (Initial LR: 0.01)
-[Client 11] Connecting to 127.0.0.1:36591...
+[Client 11] Connecting to 127.0.0.1:33569...
 [93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
 	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
 	flwr.client.start_client(
@@ -31,65 +31,48 @@
             entirely in future versions of Flower.
         
 [92mINFO [0m:      
-[92mINFO [0m:      Received: train message 019bda48-1fba-4534-98b0-c33daa6b0989
+[92mINFO [0m:      Received: train message 3f0daeec-3667-4f2b-acd2-0080ce0922c5
 [CLIENT_SESSION_START] {"client_id": 11, "server_round": 1, "resumed": false}
 [Client 11] Round 1: Fixed LR = 0.010000
-[Client 11] [Ping] Round 1 (fit) -> 127.0.0.1:36591 | Latency: 0.06 ms | Status: SUCCESS
-[W1205 18:51:40.270566267 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 16449536, total: 16619667456).
-[W1205 18:51:40.270899571 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 16449536, total: 16619667456).
-/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torchvision/ops/misc.py:261: UserWarning: nvmlInit_v2 failed; omitting per-process memory info from CUDA out-of-memory messages. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDACachingAllocator.cpp:1348.)
-  return scale * input
-[91mERROR [0m:     Client raised an exception.
-Traceback (most recent call last):
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/flwr/compat/client/app.py", line 459, in start_client_internal
-    reply_message = client_app(message=message, context=context)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/flwr/clientapp/client_app.py", line 144, in __call__
-    return self._call(message, context)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/flwr/clientapp/client_app.py", line 128, in ffn
-    out_message = handle_legacy_message_from_msgtype(
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/flwr/client/message_handler/message_handler.py", line 129, in handle_legacy_message_from_msgtype
-    fit_res = maybe_call_fit(
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/flwr/client/client.py", line 224, in maybe_call_fit
-    return client.fit(fit_ins)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/flwr/client/numpy_client.py", line 227, in _fit
-    results = self.numpy_client.fit(parameters, ins.config)  # type: ignore
-  File "/home/ezycloudx-admin/FedMed_Sim/client/client.py", line 1398, in fit
-    train_metrics = _local_train(
-  File "/home/ezycloudx-admin/FedMed_Sim/client/client.py", line 403, in _local_train
-    outputs = model(images)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torchvision/models/mobilenetv3.py", line 221, in forward
-    return self._forward_impl(x)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torchvision/models/mobilenetv3.py", line 211, in _forward_impl
-    x = self.features(x)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/container.py", line 259, in forward
-    input = module(input)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torchvision/models/mobilenetv3.py", line 112, in forward
-    result = self.block(input)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/container.py", line 259, in forward
-    input = module(input)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/home/ezycloudx-admin/FedMed_Sim/.venv/lib/python3.10/site-packages/torchvision/ops/misc.py", line 261, in forward
-    return scale * input
-torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 15.48 GiB of which 15.69 MiB is free. Of the allocated memory 289.72 MiB is allocated by PyTorch, and 14.28 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
-
-[Client 11] Session ended: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 15.48 GiB of which 15.69 MiB is free. Of the allocated memory 289.72 MiB is allocated by PyTorch, and 14.28 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
-[Client 11] No rounds completed in this session; preserving existing local artifacts.
+[Client 11] [Ping] Round 1 (fit) -> 127.0.0.1:33569 | Latency: 0.02 ms | Status: SUCCESS
+  [Client] Epoch [1/5] LR=0.010000 | Loss=1.5479 Acc=0.8249 | 3.03s
+  [Client] Epoch [2/5] LR=0.010000 | Loss=0.4836 Acc=0.8886 | 3.46s
+  [Client] Epoch [3/5] LR=0.010000 | Loss=0.4169 Acc=0.9096 | 4.18s
+  [Client] Epoch [4/5] LR=0.010000 | Loss=0.3481 Acc=0.9171 | 4.10s
+  [Client] Epoch [5/5] LR=0.010000 | Loss=0.2754 Acc=0.9252 | 3.49s
+[Client 11] fit done | Round 1 | IPv4: 10.20.101.159 | loss=0.2754 acc=0.9252 | round_time=18.34s | avg_epoch=3.65s | weights=12041.4KB | ping=0.02ms
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 2580722e-5488-4232-95ef-f412b0cebaaf
+[Client 11] [Ping] Round 1 (evaluate) -> 127.0.0.1:33569 | Latency: 0.06 ms | Status: SUCCESS
+[Client 11] Checkpoint Saved: best_model.pth (6092.3 KB)
+[Client 11] New Best Local Test Accuracy: 84.24% (Round 1) -> Saved best_model.pth
+[Client 11] evaluate | Round 1 | loss=2.1148 acc=0.8424 | ping=0.06ms
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 056126a9-7d18-4bd3-b614-227245e9ee3d
+[Client 11] Round 2: Fixed LR = 0.010000
+[Client 11] [Ping] Round 2 (fit) -> 127.0.0.1:33569 | Latency: 0.05 ms | Status: SUCCESS
+  [Client] Epoch [1/5] LR=0.010000 | Loss=1.0850 Acc=0.7960 | 2.36s
+  [Client] Epoch [2/5] LR=0.010000 | Loss=0.3896 Acc=0.9091 | 3.80s
+  [Client] Epoch [3/5] LR=0.010000 | Loss=0.3352 Acc=0.9189 | 4.13s
+  [Client] Epoch [4/5] LR=0.010000 | Loss=0.2774 Acc=0.9265 | 3.52s
+  [Client] Epoch [5/5] LR=0.010000 | Loss=0.2624 Acc=0.9301 | 2.68s
+[Client 11] fit done | Round 2 | IPv4: 10.20.101.159 | loss=0.2624 acc=0.9301 | round_time=16.70s | avg_epoch=3.30s | weights=12041.4KB | ping=0.05ms
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 8548276c-ca17-4185-8198-2d6eed96d6e9
+[Client 11] [Ping] Round 2 (evaluate) -> 127.0.0.1:33569 | Latency: 0.09 ms | Status: SUCCESS
+[Client 11] evaluate | Round 2 | loss=1.5795 acc=0.8424 | ping=0.09ms
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message cf9e4b93-3699-4525-8bae-fbe1eb538bb4
+[Client 11] Round 3: Fixed LR = 0.010000
+[Client 11] [Ping] Round 3 (fit) -> 127.0.0.1:33569 | Latency: 0.09 ms | Status: SUCCESS
+  [Client] Epoch [1/5] LR=0.010000 | Loss=0.8989 Acc=0.8022 | 2.60s
+  [Client] Epoch [2/5] LR=0.010000 | Loss=0.3106 Acc=0.9252 | 4.02s
+  [Client] Epoch [3/5] LR=0.010000 | Loss=0.1986 Acc=0.9457 | 3.84s
+  [Client] Epoch [4/5] LR=0.010000 | Loss=0.1719 Acc=0.9497 | 3.41s
+  [Client] Epoch [5/5] LR=0.010000 | Loss=0.1843 Acc=0.9555 | 2.88s
+[Client 11] fit done | Round 3 | IPv4: 10.20.101.159 | loss=0.1843 acc=0.9555 | round_time=17.18s | avg_epoch=3.35s | weights=12041.4KB | ping=0.09ms
+[92mINFO [0m:      Sent reply
